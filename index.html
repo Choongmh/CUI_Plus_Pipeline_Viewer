@@ -1,0 +1,166 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>CUI+ Pipe Flow Viewer | Choong Ming Hang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#1e293b;font-family:Segoe UI,Arial,sans-serif;font-size:13px}
+header{background:#1F4E78;color:#fff;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}header h1{font-size:18px;margin:0 8px 0 0}
+header select{padding:5px 8px;border-radius:5px;border:0;font-size:13px}.btn{background:#fff;color:#1d4ed8;border:0;border-radius:5px;padding:5px 10px;font-weight:600;cursor:pointer;font-size:12px;text-decoration:none}.btn:hover{background:#dbeafe}.btn:disabled{opacity:.4;cursor:default}
+.sec{margin:12px 20px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.card{background:#fff;border:1px solid #cfdbea;border-radius:8px;padding:8px 10px}.card>b{display:block;font-size:10px;color:#1F4E78;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.gen{font-size:10px;color:#64748b;font-style:italic;text-transform:none;letter-spacing:0}.txt{line-height:1.5}.txt p{margin:0 0 8px}
+.net{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0}.node{border:2px solid #94a3b8;border-radius:8px;padding:8px 12px;background:#f8fafc;min-width:170px}
+.node.cur{border-color:#2563eb;background:#dbeafe;font-weight:700}.node.ds{border-color:#2563eb;cursor:pointer}.node small{display:block;font-weight:400;color:#64748b;font-size:11px}
+.arrow{font-size:22px;color:#1e3a8a}.br{margin-top:6px;font-size:12px}.br span{display:inline-block;border:1px dashed #94a3b8;border-radius:6px;padding:4px 8px;margin:3px 6px 3px 0;background:#fff}.br span.go{cursor:pointer;border-color:#2563eb;color:#1d4ed8}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 20px}.panel{background:#fff;border:1px solid #cfdbea;border-radius:8px;overflow:hidden}
+.ptitle{background:#2563eb;color:#fff;padding:7px 12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pager{display:none;align-items:center;gap:6px;font-weight:700}.pager span{min-width:34px;text-align:center}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:6px 12px;font-size:12px;border-bottom:1px solid #e2e8f0}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-2px}
+.dot{cursor:pointer}.dot:hover{stroke:#0f172a;stroke-width:3}#detail{height:760px;overflow:auto;padding:12px}
+.loc h2{margin:0;color:#1F4E78;font-size:20px}.pill{display:inline-block;padding:2px 10px;border-radius:10px;font-weight:700;font-size:12px;color:#fff}
+.lg span{display:inline-block;margin:2px 6px 2px 0;padding:1px 7px;border-radius:9px;font-size:11px}
+.tk{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}.tk th{background:#dbeafe;color:#1e3a8a;padding:4px 6px;text-align:left}.tk td{border-bottom:1px solid #e2e8f0;padding:4px 6px}
+.box{border:1px solid #9aa9bd;margin-top:12px}.boxbar{background:#12a3a8;color:#fff;font-weight:700;text-align:center;padding:4px}.boxsub{font-size:11px;padding:3px 8px;background:#e6f6f7;border-bottom:1px solid #9aa9bd}
+.boximg{display:block;width:100%;border-bottom:1px solid #9aa9bd}.noimg{padding:24px;text-align:center;color:#b91c1c;border-bottom:1px solid #9aa9bd}
+.rt{display:grid;grid-template-columns:1.55fr 1fr}.rt .l{border-right:1px solid #9aa9bd}.h{font-weight:700;text-align:center;padding:4px;border-bottom:1px solid #9aa9bd}.v{padding:6px 8px;border-bottom:1px solid #9aa9bd;min-height:30px}
+.kv{display:grid;grid-template-columns:1fr 1fr}.kv div{border-bottom:1px solid #9aa9bd;padding:4px 6px;text-align:center;font-size:12px}.kv div:nth-child(odd){font-weight:700;border-right:1px solid #9aa9bd}.hl{background:#fff200}
+table.lt{width:100%;border-collapse:collapse}.lt th{background:#1F4E78;color:#fff;padding:6px;text-align:left;font-size:12px}.lt td{padding:6px;border-bottom:1px solid #e2e8f0;vertical-align:top;border-left:5px solid transparent}
+.lt tbody tr{cursor:pointer}.lt tbody tr:hover{background:#eff6ff}
+.lt tbody tr.sel{background:#bfdbfe;font-weight:700;outline:2px solid #2563eb;outline-offset:-2px}.lt tbody tr.sel td:first-child{border-left-color:#1d4ed8}
+.sc{width:100%;border-collapse:collapse;margin-top:8px}.sc th,.sc td{border:1px solid #cbd5e1;padding:6px;vertical-align:top;text-align:left}.sc th{background:#e6f6f7}
+#modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:9;align-items:center;justify-content:center}#modal .in{background:#fff;border-radius:8px;width:94vw;height:92vh;display:flex;flex-direction:column}
+#modal .bar{background:#1F4E78;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}#modal .body{flex:1;overflow:auto;text-align:center;background:#f8fafc}#modal img{max-width:100%}
+</style></head><body>
+<header><h1>CUI+ Pipe Flow Viewer</h1><span style="font-size:12px;opacity:.85">by Choong Ming Hang</span><select id="sel"></select>
+<span style="flex:1"></span><button class="btn" id="pdf" onclick="noSrc('report')">📄 Open report PDF</button><button class="btn" id="pidpdf" onclick="noSrc('P&amp;ID')">🧭 Open P&ID</button></header>
+<div class="sec card"><b>Pipe connection</b><div class="net" id="net"></div><div class="br" id="br"></div></div>
+<div class="sec grid" id="info"></div>
+<div class="sec" style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
+ <div class="card"><b>Summary of Findings (report)</b><div class="txt" id="sum"></div></div>
+ <div class="card"><b>At a glance <span class="gen">(generated from the data below)</span></b><div class="txt" id="glance"></div></div></div>
+<div class="split">
+ <div class="panel"><div class="ptitle"><span>Pipe route (traced from report isometric)</span>
+  <span class="pager" id="pager"><button class="btn" id="prev" onclick="page(PG-1)">◀</button><span id="pgno">1/1</span><button class="btn" id="next" onclick="page(PG+1)">▶</button></span>
+  <button class="btn" onclick="iso()">🗺 View report isometric</button></div>
+  <div class="legend"><b>Finding Category:</b><span><i style="background:#dc2626"></i>NFFS</span><span><i style="background:#f97316"></i>PT</span><span><i style="background:#94a3b8"></i>N/A</span><span>◆ thickness recorded</span><span>● no thickness</span><span>━ flow arrow</span><span style="color:#64748b">┅ untagged connection (not in report)</span></div>
+  <svg id="svg" width="100%" height="740"></svg></div>
+ <div class="panel"><div class="ptitle"><span>Location details</span></div><div id="detail"></div></div></div>
+<div class="sec panel" style="margin-top:14px"><div class="ptitle"><span>Locations in flow order</span></div><div id="tblwrap" style="max-height:420px;overflow:auto"><table class="lt" id="tbl"></table></div></div>
+<div class="sec card"><b>Section C: Inspection Summary</b><div class="txt" id="secc"></div>
+ <details><summary style="cursor:pointer;color:#1d4ed8">Show report wording (Section C table)</summary><table class="sc" id="sctab"></table></details></div>
+<div id="modal" onclick="if(event.target.id=='modal')this.style.display='none'"><div class="in"><div class="bar"><span id="mt"></span><span><a class="btn" id="newtab" target="_blank">Open in new tab</a> <button class="btn" onclick="modal.style.display='none'">✕ Close</button></span></div><div class="body"><img id="mimg"></div></div></div>
+<footer style="margin:18px 20px;padding:10px 0;border-top:1px solid #cfdbea;color:#64748b;font-size:11px">CUI+ Project · Choong Ming Hang · Data anonymised for academic use: line tags, document numbers and names are replaced with DEMO identifiers. Source reports and P&amp;IDs are not included.</footer>
+<script src="data.js"></script>
+<script>
+function noSrc(k){alert('Source '+k+' not included (confidential).\n\nThis public version contains the extracted data only.')}
+const D=window.CUI_DATA,COL={NFFS:"#dc2626",PT:"#f97316","N/A":"#94a3b8"};
+const LGC={"Visual Close Access":"#92d050","Visual Close Access (label colour)":"#92d050","Visual Far Access":"#ffff00","Scaffolding":"#00b0f0","Insulation":"#c4b5fd","UT":"#ff6b6b","RT":"#ffc000"};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sel=document.getElementById('sel'),modal=document.getElementById('modal');let CUR,PAGES=[],PG=0,SELK=-1;
+D.pipes.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.text=p.info["Tag ID"];sel.add(o)});sel.onchange=()=>draw(+sel.value);
+function byTag(t){return D.pipes.findIndex(p=>p.info["Tag ID"]==t)}
+function go(t){const k=byTag(t);if(k>=0){sel.value=k;draw(k)}}
+function iso(){const L=CUR.isos&&CUR.isos.length?CUR.isos:[CUR.iso];document.getElementById('mt').textContent='Report Section A – Inspection Coverage Summary: '+CUR.info["Tag ID"]+(L.length>1?' ('+L.length+' sheets – scroll down)':'');
+ const im=document.getElementById('mimg');im.src=L[0];document.getElementById('newtab').href=L[0];
+ const body=im.parentNode;body.querySelectorAll('.xiso').forEach(e=>e.remove());
+ L.slice(1).forEach((u,i)=>{const t=document.createElement('div');t.className='xiso';t.style.cssText='font-weight:700;color:#1F4E78;margin:14px 0 6px';t.textContent='Sheet '+(i+2)+' of '+L.length;body.appendChild(t);
+  const x=document.createElement('img');x.className='xiso';x.src=u;x.style.maxWidth='100%';body.appendChild(x)});
+ if(L.length>1){const t=document.createElement('div');t.className='xiso';t.style.cssText='font-weight:700;color:#1F4E78;margin:6px 0';t.textContent='Sheet 1 of '+L.length;body.insertBefore(t,im)}
+ modal.style.display='flex'}
+/* geometry helpers */
+function dSeg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=L?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+function dLine(p,pts){let m=1e9;for(let i=0;i<pts.length-1;i++)m=Math.min(m,dSeg(p,pts[i],pts[i+1]));return pts.length==1?Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1]):m}
+/* split drawing into pages: a branch that does not touch the main line or any page-1 branch is a separate drawing sheet */
+function buildPages(P){
+ const Dw=P.draw,u=Math.max(Dw.view[2],Dw.view[3])/600,tol=8*u;
+ const p1=[Dw.main],extra=[];
+ Dw.branches.forEach(b=>{(p1.some(l=>dLine(b[0],l)<=tol||dLine(b[b.length-1],l)<=tol)?p1:extra).push(b)});
+ if(!extra.length)return [{lines:p1,main:Dw.main,branches:Dw.branches,stubs:Dw.stubs||[],view:Dw.view,start:Dw.start,locs:P.locs.map((l,k)=>k)}];
+ const pages=[{lines:p1,main:Dw.main,branches:p1.slice(1),stubs:Dw.stubs||[],start:Dw.start,locs:[]}].concat(extra.map(b=>({lines:[b],main:null,branches:[b],start:null,locs:[]})));
+ P.locs.forEach((l,k)=>{let best=0,bd=1e9;pages.forEach((pg,i)=>pg.lines.forEach(ln=>{const d=dLine([l.x,l.y],ln);if(d<bd){bd=d;best=i}}));pages[best].locs.push(k)});
+ pages.forEach(pg=>{const pts=pg.lines.flat().concat(pg.locs.map(k=>[P.locs[k].x,P.locs[k].y]));if(pg.start)pts.push(pg.start);
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,pad=Math.max(w,h,60)*0.18;
+  pg.view=[x0-pad,y0-pad,w+2*pad+Math.max(w,h)*0.25,h+2*pad]});
+ return pages;
+}
+function network(P){
+ const tag=P.info["Tag ID"],N=D.network,flow=N.filter(n=>n["Connection type"].startsWith("Flow"));
+ const node=(t,sub,cls)=>{const k=byTag(t),link=k>=0&&t!=tag;return `<div class="node ${cls||''} ${link?'ds':''}" ${link?`onclick="go('${esc(t)}')"`:''}>${esc(t)}<small>${sub}</small></div>`};
+ const up=flow.filter(n=>n["To (line / equipment)"]==tag),dn=flow.filter(n=>n["From (line / equipment)"]==tag);
+ let h=up.map(n=>node(n["From (line / equipment)"],(byTag(n["From (line / equipment)"])>=0?'in dataset · click to open':'not in dataset')+' · '+esc(n["Source in report"]))+'<span class="arrow">➜</span>').join('');
+ h+=node(tag,'this pipe · '+esc(P.info["Description"]),'cur');
+ h+=dn.map(n=>'<span class="arrow">➜</span>'+node(n["To (line / equipment)"],'at '+esc(n["At location"])+' · '+esc(n["Source in report"]))).join('');
+ document.getElementById('net').innerHTML=h;
+ let b='';
+ const sib=flow.filter(n=>up.some(u=>u["From (line / equipment)"]==n["From (line / equipment)"])&&n["To (line / equipment)"]!=tag);
+ if(sib.length)b+='<div><b>Other lines from the same upstream:</b> '+sib.map(n=>{const t=n["To (line / equipment)"],k=byTag(t);
+   return `<span class="${k>=0?'go':''}" ${k>=0?`onclick="go('${esc(t)}')"`:''} title="${esc(n["Wording in report"])}">↳ <b>${esc(t)}</b> · from ${esc(n["From (line / equipment)"])}${k>=0?' · click to open':''}</span>`}).join('')+'</div>';
+ const o=N.filter(n=>!n["Connection type"].startsWith("Flow")&&(n["From (line / equipment)"]==tag||n["To (line / equipment)"]==tag));
+ if(o.length)b+='<div><b>Other connected lines:</b> '+o.map(n=>{const t=n["From (line / equipment)"]==tag?n["To (line / equipment)"]:n["From (line / equipment)"];
+  return `<span title="${esc(n["Wording in report"])}">⇄ <b>${esc(t)}</b> · at ${esc(n["At location"])} · ${esc(n["Connection type"])} · <i>${esc(n["Source in report"])}</i></span>`}).join('')+'</div>';
+ document.getElementById('br').innerHTML=b;
+}
+function draw(i){
+ const P=D.pipes[i],I=P.info;CUR=P;sel.value=i;SELK=-1;
+ network(P);
+ const c=[["Tag ID",I["Tag ID"]],["Description",I["Description"]],["System/Unit",I["System/Unit"]],["Area/Section",I["Area/Section"]],["Rep Fluid",I["Rep Fluid"]],["Fluid Category",I["Fluid Category"]],
+ ["Material",I["Material"]],["Pipe size / schedule",I["Pipe size"]+" / "+I["Pipe schedule"]],["Nominal / Minimum Thk (mm)",I["Nominal Thickness (mm)"]+" / "+I["Minimum Thickness (mm)"]],
+ ["Operating Temp (°C)",I["Operating Temperature (°C)"]],["Operating Press (barG)",I["Operating Pressure (barG)"]],["Design Temp / Press",I["Design Temp (°C)"]+" °C / "+I["Design Pressure (barG)"]+" barG"],
+ ["ISO Dwg No.",I["ISO Dwg No."]],["P&ID No.",I["P&ID No."]],["Report No.",I["Report No."]],["Report Date",I["Report Date"]],["Inspected / Reviewed / Approved",I["Inspected by"]+" / "+I["Reviewed by"]+" / "+I["Approved by"]],["Asset Category",I["Asset Category"]]];
+ document.getElementById('info').innerHTML=c.map(x=>`<div class="card"><b>${x[0]}</b>${esc(x[1])}</div>`).join('');
+ document.getElementById('sum').textContent=I["SUMMARY OF FINDINGS"];
+ const L=P.locs,n=k=>L.filter(l=>l.fc==k),th=L.filter(l=>l.thk.length),nr=L.reduce((a,l)=>a+l.thk.length,0);
+ document.getElementById('glance').innerHTML=`<p><b>${L.length}</b> locations mentioned along the route; <b>${th.length}</b> with a thickness reading (${nr} readings: ${[...new Set(L.flatMap(l=>l.thk.map(t=>t.method)))].join(', ')||'none'}).</p>
+ <p>Finding Category: <b style="color:${COL.NFFS}">NFFS ${n('NFFS').length}</b> (${n('NFFS').map(l=>l.tag).join(', ')||'-'}) · <b style="color:${COL.PT}">PT ${n('PT').length}</b> (${n('PT').map(l=>l.tag).join(', ')||'-'}) · <b>N/A ${n('N/A').length}</b>.</p>`;
+ document.getElementById('secc').innerHTML=String(I["SECTION C formal paragraph (generated)"]).split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join('');
+ document.getElementById('sctab').innerHTML=`<tr><th>Inspection Technique</th><th>Findings</th><th>Recommendations</th><th>Supporting Documents</th></tr>
+ <tr><td>Visual Inspection</td><td>${esc(I["SECTION C Visual - Findings"])}</td><td>${esc(I["SECTION C Visual - Recommendations"])}</td><td>${esc(I["SECTION C Visual - Supporting Documents"])}</td></tr>
+ <tr><td>Ultrasonic/ Radiographic Testing</td><td>${esc(I["SECTION C RT - Findings"])}</td><td>${esc(I["SECTION C RT - Recommendations"])}</td><td>${esc(I["SECTION C RT - Supporting Documents"])}</td></tr>
+ <tr><td>Advanced NDT/ Other Technique</td><td>${esc(I["SECTION C Advanced NDT"])}</td><td>N/A</td><td>N/A</td></tr>`;
+ PAGES=buildPages(P);
+ document.getElementById('tbl').innerHTML='<thead><tr><th>#</th><th>Location</th><th>Section A legend</th><th>Thickness reading</th><th>% wall loss (report)</th><th>Finding Category</th></tr></thead><tbody>'+
+  L.map((l,k)=>`<tr data-k="${k}"><td>${l.seq}</td><td><b>${esc(l.tag)}</b>${PAGES.length>1?` <span class="gen">(page ${pageOf(k)+1})</span>`:''}</td><td>${l.legend.join(', ')}</td><td>${l.thk.map(t=>`${esc(t.method)}${t.loc!='N/A'?' '+esc(t.loc):''}: ${t.val} mm`).join('<br>')||'N/A'}</td><td>${l.thk.map(t=>esc(t.wl)).join('<br>')||'N/A'}</td><td><span class="pill" style="background:${COL[l.fc]}">${l.fc}</span></td></tr>`).join('')+'</tbody>';
+ document.querySelectorAll('#tbl tbody tr').forEach(r=>r.onclick=()=>{show(+r.dataset.k);window.scrollTo({top:document.querySelector('.split').offsetTop-10,behavior:'smooth'})});
+ document.getElementById('detail').innerHTML='<p style="color:#64748b">Click a location point on the pipe or a row in the table.</p>';
+ page(0);
+}
+function pageOf(k){return Math.max(0,PAGES.findIndex(pg=>pg.locs.includes(k)))}
+function page(p){
+ if(p<0||p>=PAGES.length)return;PG=p;const P=CUR,I=P.info,pg=PAGES[p],L=P.locs;
+ const pager=document.getElementById('pager');pager.style.display=PAGES.length>1?'flex':'none';
+ document.getElementById('pgno').textContent=(p+1)+'/'+PAGES.length;document.getElementById('prev').disabled=p==0;document.getElementById('next').disabled=p==PAGES.length-1;
+ const v=pg.view,s=document.getElementById('svg');s.setAttribute('viewBox',v.join(' '));
+ const u=Math.max(v[2],v[3])/600,pl=a=>a.map(q=>q.join(',')).join(' ');let g='';
+ const pipe=(pts,w)=>`<polyline points="${pl(pts)}" fill="none" stroke="#1e3a8a" stroke-width="${(w+3)*u}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${pl(pts)}" fill="none" stroke="#bfdbfe" stroke-width="${w*u}" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const arrows=pts=>{for(let k=0;k<pts.length-1;k++){const[a,b]=[pts[k],pts[k+1]];if(Math.hypot(b[0]-a[0],b[1]-a[1])<60*u)continue;const ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+  [0.3,0.7].forEach(t=>{const q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];g+=`<path d="M-5,-4 L5,0 L-5,4 Z" fill="#1e3a8a" transform="translate(${q[0]},${q[1]}) rotate(${ang}) scale(${u})"/>`})}};
+ (pg.stubs||[]).forEach(b=>{g+=`<polyline points="${pl(b)}" fill="none" stroke="#94a3b8" stroke-width="${6*u}" stroke-dasharray="${4*u} ${3*u}" stroke-linecap="round"><title>Untagged connection on report isometric – not inspected / not mentioned in report</title></polyline>`});pg.branches.forEach(b=>g+=pipe(b,pg.main?6:9));if(pg.main)g+=pipe(pg.main,9);
+ if(pg.main){
+  const tee=I["Pipe ID"]==="P006"?L.find(l=>l.tag.replace(/\s/g,"")==="TEE01"):null;
+  const split=tee?pg.main.findIndex(p=>p[0]===tee.x&&p[1]===tee.y):-1;
+  if(split>0){arrows(pg.main.slice(0,split+1).reverse());arrows(pg.main.slice(split))}
+  else arrows(pg.main);
+ }
+ pg.branches.forEach(arrows);
+ const fs=12*u,st=pg.start,upl=D.network.find(x=>x["To (line / equipment)"]==I["Tag ID"]&&x["Connection type"].startsWith("Flow"));
+ if(st)g+=`<circle cx="${st[0]}" cy="${st[1]}" r="${5*u}" fill="#1e3a8a"/><text x="${st[0]+10*u}" y="${st[1]-8*u}" font-size="${fs*0.95}" fill="#1e3a8a" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="${3*u}">START${upl?' · from '+esc(upl["From (line / equipment)"]):''}</text>`;
+ if(PAGES.length>1)g+=`<text x="${v[0]+8*u}" y="${v[1]+18*u}" font-size="${fs}" font-weight="700" fill="#475569">Drawing page ${p+1} of ${PAGES.length}</text>`;
+ pg.locs.forEach(k=>{const l=L[k],col=COL[l.fc],r=8*u;
+  if(k==SELK)g+=`<circle cx="${l.x}" cy="${l.y}" r="${16*u}" fill="none" stroke="#1d4ed8" stroke-width="${3*u}"/>`;
+  g+=l.thk.length?`<rect class="dot" data-k="${k}" x="${l.x-r}" y="${l.y-r}" width="${2*r}" height="${2*r}" transform="rotate(45 ${l.x} ${l.y})" fill="${col}" stroke="#fff" stroke-width="${2*u}"/>`:`<circle class="dot" data-k="${k}" cx="${l.x}" cy="${l.y}" r="${r}" fill="${col}" stroke="#fff" stroke-width="${2*u}"/>`;
+  g+=`<text x="${l.x+13*u}" y="${l.y+4*u}" font-size="${fs}" font-weight="700" fill="#0f172a" paint-order="stroke" stroke="#fff" stroke-width="${3*u}" pointer-events="none">${esc(l.tag)}</text>`;});
+ s.innerHTML=g;s.querySelectorAll('.dot').forEach(d=>d.onclick=()=>show(+d.dataset.k));
+}
+function boxHTML(b){const hl=x=>(x=="PT"||x=="NFFS")?' class="hl"':'';
+ return `<div class="box"><div class="boxbar">SECTION B: DETAILS OF ITEM/COMPONENT</div><div class="boxsub">Report page ${b.page} · box ${b.pos} · Component/Item: ${esc(b.hdr)}</div>
+ ${b.photo?`<img class="boximg" src="${b.photo}" onerror="this.outerHTML='<div class=noimg>Photo not found: ${b.photo}</div>'">`:''}
+ <div class="rt"><div class="l"><div class="h">Findings</div><div class="v">${esc(b.findings)}</div><div class="h">Findings Description</div><div class="v">${esc(b.desc)}</div><div class="h">Recommendations</div><div class="v">${esc(b.rec)}</div></div>
+ <div class="kv"><div>Scaffolding</div><div>${esc(b.scaf)}</div><div>Insulation</div><div>${esc(b.ins)}</div><div>Damage Mech.</div><div>${esc(b.dm)}</div><div>Finding Category</div><div${hl(b.fc)}>${esc(b.fc)}</div><div>Leak</div><div>${esc(b.leak)}</div><div>Nearest Equipment</div><div>${esc(b.ne)}</div><div>Remaining Life</div><div>${esc(b.rl)}</div><div>Action Category</div><div>${esc(b.ac)}</div><div>Criticality</div><div>${esc(b.crit)}</div></div></div></div>`}
+function show(k){
+ const l=CUR.locs[k];SELK=k;page(pageOf(k));
+ document.querySelectorAll('#tbl tbody tr').forEach(r=>{const on=+r.dataset.k==k;r.classList.toggle('sel',on);if(on&&r.scrollIntoView)r.scrollIntoView({block:'nearest'})});
+ let h=`<div class="loc"><h2>${esc(l.tag)} <span class="pill" style="background:${COL[l.fc]};vertical-align:3px">${l.fc}</span></h2>
+ <div class="lg" style="margin-top:5px">Section A legend: ${l.legend.map(x=>`<span style="background:${LGC[x]||'#e2e8f0'}">${esc(x)}</span>`).join('')}</div>`;
+ if(l.thk.length)h+=`<table class="tk"><tr><th>Method</th><th>NDT loc.</th><th>Reading</th><th>T_Nom / T_Min</th><th>% wall loss (report)</th><th>Date</th><th>Source</th></tr>`+
+  l.thk.map(t=>`<tr><td>${esc(t.method)}</td><td>${esc(t.loc)}</td><td><b>${t.val} mm</b></td><td>${t.tnom} / ${t.tmin}</td><td>${esc(t.wl)}</td><td>${esc(t.date)}</td><td title="${esc(t.note)}">${esc(t.src)}${t.note?' ⓘ':''}</td></tr>`).join('')+'</table>';
+ if(!l.boxes.length)h+='<p style="color:#64748b;margin-top:10px">No Section B box for this location (shown on Section A drawing only).</p>';
+ h+='</div>'+l.boxes.map(id=>boxHTML(CUR.boxes[id])).join('');const d=document.getElementById('detail');d.innerHTML=h;d.scrollTop=0;}
+draw(0);
+</script></body></html>
