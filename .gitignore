@@ -1,0 +1,4 @@
+report/
+*.pdf
+~$*
+__pycache__/
