@@ -19,15 +19,14 @@
 3. [Why this viewer was built](#3-why-this-viewer-was-built)
 4. [Objectives](#4-objectives)
 5. [How it solves the problem](#5-how-it-solves-the-problem)
-6. [Key features](#6-key-features)
-7. [How it works – end-to-end pipeline](#7-how-it-works--end-to-end-pipeline)
-8. [Data model (Excel workbook)](#8-data-model-excel-workbook)
-9. [Repository structure](#9-repository-structure)
-10. [Getting started](#10-getting-started)
-11. [Tech stack](#11-tech-stack)
-12. [Limitations](#12-limitations)
-13. [Future work](#13-future-work)
-14. [Acknowledgement](#14-acknowledgement)
+6. [How it works – end-to-end pipeline](#6-how-it-works--end-to-end-pipeline)
+6. [Data model (Excel workbook)](#6-data-model-excel-workbook)
+6. [Repository structure](#6-repository-structure)
+6. [Getting started](#6-getting-started)
+6. [Tech stack](#6-tech-stack)
+6. [Limitations](#6-limitations)
+6. [Future work](#6-future-work)
+6. [Acknowledgement](#6-acknowledgement)
 
 ---
 
@@ -93,25 +92,7 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 
 ---
 
-## 6. Key features
-
-- **Pipe selector** – switch between pipelines from a dropdown.
-- **Pipe connection bar** – shows where the pipe comes from and goes to, plus other lines from the same upstream (clickable when they exist in the dataset).
-- **Header cards** – line details such as service, unit, material, size, nominal / minimum thickness, operating and design conditions.
-- **Interactive pipe route** – traced from the inspection isometric:
-  - points coloured by **Finding Category**: 🔴 NFFS · 🟠 PT · ⚪ N/A
-  - **◆** = thickness recorded, **●** = no thickness reading
-  - flow arrows, START marker, branches, untagged connections (grey dashed)
-  - **multi-page drawings** with ◀ 1/2 ▶ navigation
-- **Location details panel** – click any point to see the inspection photo, findings, findings description, recommendation, damage mechanism, criticality and remaining life, laid out like the original report box.
-- **Thickness table** – method, NDT location, reading, T_nom / T_min, stated wall loss, date and source.
-- **Locations in flow order** – sortable overview table; selecting a row highlights the point on the drawing and switches drawing page if needed.
-- **At-a-glance summary** – counts of locations, readings and Finding Categories.
-- **Isometric reference** – open the original isometric drawing (all sheets) for cross-checking.
-
----
-
-## 7. How it works – end-to-end pipeline
+## 6. How it works – end-to-end pipeline
 
 ```
  ┌───────────────────────┐
@@ -152,7 +133,7 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 
 ---
 
-## 8. Data model (Excel workbook)
+## 6. Data model (Excel workbook)
 
 | Sheet | One row per | Purpose |
 |---|---|---|
@@ -170,7 +151,7 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 
 ---
 
-## 9. Repository structure
+## 6. Repository structure
 
 ```
 CUI_Plus_Pipeline_Viewer/
@@ -190,7 +171,7 @@ CUI_Plus_Pipeline_Viewer/
 
 ---
 
-## 10. Getting started
+## 6. Getting started
 
 **View online:** open the [live demo](https://choongmh.github.io/CUI_Plus_Pipeline_Viewer/viewer/).
 
@@ -213,7 +194,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 11. Tech stack
+## 6. Tech stack
 
 | Layer | Tools |
 |---|---|
@@ -224,7 +205,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 12. Limitations
+## 6. Limitations
 
 - Pipe routes are **schematic traces** of the isometric drawings – correct in order and shape, not to scale.
 - Flow direction and start points are shown only where the report states them.
@@ -233,7 +214,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 13. Future work
+## 6. Future work
 
 - **3D visualisation** – view pipe routes and findings in an interactive 3D model.
 - **AI integration** – assist extraction from inspection reports and support CUI risk insights.
@@ -244,7 +225,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 14. Acknowledgement
+## 6. Acknowledgement
 
 This project was developed as part of an industrial project during my internship.
 Special thanks to **Tang Horng Eng – Ir. CEng** for his guidance and technical direction throughout the project.
