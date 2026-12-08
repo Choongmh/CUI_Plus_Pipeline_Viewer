@@ -161,7 +161,7 @@ CUI_Plus_Pipeline_Viewer/
 
 ## 10. Getting started
 
-**View online:** open the [live demo](https://choongmh.github.io/CUI_Plus_Pipeline_Viewer/viewer/).
+**View online:** open the [live demo](https://choongmh.github.io/CUI_Plus_Pipeline_Viewer/).
 
 **Run locally**
 ```bash
