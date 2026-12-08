@@ -139,7 +139,7 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 
 ---
 
-## 9. Repository structure
+## 8. Repository structure
 
 ```
 CUI_Plus_Pipeline_Viewer/
@@ -159,7 +159,7 @@ CUI_Plus_Pipeline_Viewer/
 
 ---
 
-## 10. Getting started
+## 9. Getting started
 
 **View online:** open the [live demo](https://choongmh.github.io/CUI_Plus_Pipeline_Viewer/).
 
@@ -182,7 +182,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 11. Limitations
+## 10. Limitations
 
 - Pipe routes are **schematic traces** of the isometric drawings – correct in order and shape, not to scale.
 - Flow direction and start points are shown only where the report states them.
@@ -191,7 +191,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 12. Future work
+## 11. Future work
 
 - **3D visualisation** – view pipe routes and findings in an interactive 3D model.
 - **AI integration** – assist extraction from inspection reports and support CUI risk insights.
@@ -201,7 +201,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 13. Acknowledgement
+## 12. Acknowledgement
 
 This project was developed as part of an industrial project during my internship.
 Special thanks to **Tang Horng Eng – Ir. CEng** for her guidance and technical direction throughout the project.
