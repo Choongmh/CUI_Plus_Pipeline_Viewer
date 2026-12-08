@@ -20,13 +20,13 @@
 4. [Objectives](#4-objectives)
 5. [How it solves the problem](#5-how-it-solves-the-problem)
 6. [How it works – end-to-end pipeline](#6-how-it-works--end-to-end-pipeline)
-6. [Data model (Excel workbook)](#6-data-model-excel-workbook)
-6. [Repository structure](#6-repository-structure)
-6. [Getting started](#6-getting-started)
-6. [Tech stack](#6-tech-stack)
-6. [Limitations](#6-limitations)
-6. [Future work](#6-future-work)
-6. [Acknowledgement](#6-acknowledgement)
+7. [Data model (Excel workbook)](#7-data-model-excel-workbook)
+8. [Repository structure](#8-repository-structure)
+9. [Getting started](#9-getting-started)
+10. [Tech stack](#10-tech-stack)
+11. [Limitations](#11-limitations)
+12. [Future work](#12-future-work)
+13. [Acknowledgement](#13-acknowledgement)
 
 ---
 
@@ -133,7 +133,7 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 
 ---
 
-## 6. Data model (Excel workbook)
+## 7. Data model (Excel workbook)
 
 | Sheet | One row per | Purpose |
 |---|---|---|
@@ -151,7 +151,7 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 
 ---
 
-## 6. Repository structure
+## 8. Repository structure
 
 ```
 CUI_Plus_Pipeline_Viewer/
@@ -171,7 +171,7 @@ CUI_Plus_Pipeline_Viewer/
 
 ---
 
-## 6. Getting started
+## 9. Getting started
 
 **View online:** open the [live demo](https://choongmh.github.io/CUI_Plus_Pipeline_Viewer/viewer/).
 
@@ -194,7 +194,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 6. Tech stack
+## 10. Tech stack
 
 | Layer | Tools |
 |---|---|
@@ -205,7 +205,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 6. Limitations
+## 11. Limitations
 
 - Pipe routes are **schematic traces** of the isometric drawings – correct in order and shape, not to scale.
 - Flow direction and start points are shown only where the report states them.
@@ -214,7 +214,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 6. Future work
+## 12. Future work
 
 - **3D visualisation** – view pipe routes and findings in an interactive 3D model.
 - **AI integration** – assist extraction from inspection reports and support CUI risk insights.
@@ -225,7 +225,7 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 6. Acknowledgement
+## 13. Acknowledgement
 
 This project was developed as part of an industrial project during my internship.
 Special thanks to **Tang Horng Eng – Ir. CEng** for his guidance and technical direction throughout the project.
