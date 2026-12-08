@@ -1,14 +1,13 @@
 # CUI+ Pipe Flow Viewer
 
-> An interactive web viewer that turns pipe-by-pipe **Corrosion Under Insulation (CUI)** inspection findings into one clear, clickable view of each pipeline — from start to end.
-
-🔗 **Live demo:** [CUI+ Pipe Flow Viewer](https://choongmh.github.io/CUI_Plus_Pipeline_Viewer/viewer/)
+🔗 **Live demo:** [CUI+ Pipe Flow Viewer](https://choongmh.github.io/CUI_Plus_Pipeline_Viewer/)
 
 **Author:** Choong Ming Hang — B.CS (Data Science), University of Malaya
-**Project type:** Industrial project (internship), personal portfolio version
+
 **Guided by:** Tang Horng Eng – Ir. CEng
 
-<!-- Add a screenshot or GIF of the viewer here, e.g. -->
+<img width="1890" height="881" alt="image" src="https://github.com/user-attachments/assets/8005a2bd-ffd2-4b6f-8233-41b936f5a066" />
+
 <!-- ![CUI+ Pipe Flow Viewer](docs/screenshot.png) -->
 
 ---
@@ -19,14 +18,13 @@
 3. [Why this viewer was built](#3-why-this-viewer-was-built)
 4. [Objectives](#4-objectives)
 5. [How it solves the problem](#5-how-it-solves-the-problem)
-6. [How it works – end-to-end pipeline](#6-how-it-works--end-to-end-pipeline)
-7. [Data model (Excel workbook)](#7-data-model-excel-workbook)
-8. [Repository structure](#8-repository-structure)
-9. [Getting started](#9-getting-started)
-10. [Tech stack](#10-tech-stack)
-11. [Limitations](#11-limitations)
-12. [Future work](#12-future-work)
-13. [Acknowledgement](#13-acknowledgement)
+6. [How it works – end-to-end pipeline](#7-how-it-works--end-to-end-pipeline)
+8. [Data model](#8-data-model-excel-workbook)
+9. [Repository structure](#9-repository-structure)
+10. [Getting started](#10-getting-started)
+11. [Limitations](#12-limitations)
+12. [Future work](#13-future-work)
+13. [Acknowledgement](#14-acknowledgement)
 
 ---
 
@@ -92,6 +90,7 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 
 ---
 
+
 ## 6. How it works – end-to-end pipeline
 
 ```
@@ -122,18 +121,7 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
        🌐 Live website
 ```
 
-**Step by step**
-
-1. **Extract** – report content is entered into `data/CUI_Pipe_Flow_Data.xlsx`. All data shown in the viewer comes from this workbook (and the images in `photo/` and `isometric/`).
-2. **Build** – `build_viewer.py` converts the workbook into `viewer/data.js`. It also checks that every referenced photo, isometric image, Section B box and thickness location exists, so broken links never reach the website.
-3. **Render** – `index.html` loads `data.js` and draws everything client-side: the SVG pipe route, coloured points, tables and detail panels. No server-side code or database is needed.
-4. **Publish** – pushing to GitHub triggers a GitHub Actions workflow that deploys the static files to GitHub Pages.
-
-> The website never reads the Excel file directly — it only reads `data.js`. Always run the build after editing the workbook.
-
----
-
-## 7. Data model (Excel workbook)
+## 7. Data model
 
 | Sheet | One row per | Purpose |
 |---|---|---|
@@ -147,11 +135,11 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 | **Questions** | Open issue | Data-validation questions raised for engineering review |
 | **Legend & Log** | Rule / change | Extraction rules and change log |
 
-**Extraction rule:** only information written in the source report is stored. Where the report says N/A, N/A is stored; unclear items are recorded in **Questions** instead of being guessed.
+**Extraction rule:** only information written in the source report is stored. Where the report says N/A, N/A is stored.
 
 ---
 
-## 8. Repository structure
+## 9. Repository structure
 
 ```
 CUI_Plus_Pipeline_Viewer/
@@ -171,7 +159,7 @@ CUI_Plus_Pipeline_Viewer/
 
 ---
 
-## 9. Getting started
+## 10. Getting started
 
 **View online:** open the [live demo](https://choongmh.github.io/CUI_Plus_Pipeline_Viewer/viewer/).
 
@@ -194,17 +182,6 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 
 ---
 
-## 10. Tech stack
-
-| Layer | Tools |
-|---|---|
-| Data entry | Microsoft Excel (structured sheets + formulas) |
-| Build / validation | Python 3, openpyxl |
-| Front end | HTML5, CSS, vanilla JavaScript, SVG (no frameworks) |
-| Hosting | GitHub Pages + GitHub Actions |
-
----
-
 ## 11. Limitations
 
 - Pipe routes are **schematic traces** of the isometric drawings – correct in order and shape, not to scale.
@@ -220,7 +197,6 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 - **AI integration** – assist extraction from inspection reports and support CUI risk insights.
 - **Search and filters** – find locations across all pipes; filter by Finding Category or measurement type.
 - **Network overview** – one map linking all related pipes and headers.
-- **Export** – one-click PDF / image of a pipe view for reports and presentations.
 - **Platform integration** – connect to a central data platform instead of a standalone workbook.
 
 ---
@@ -228,8 +204,8 @@ python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to 
 ## 13. Acknowledgement
 
 This project was developed as part of an industrial project during my internship.
-Special thanks to **Tang Horng Eng – Ir. CEng** for his guidance and technical direction throughout the project.
+Special thanks to **Tang Horng Eng – Ir. CEng** for her guidance and technical direction throughout the project.
 
 ---
 
-*© Choong Ming Hang. Shared as a portfolio project.*
+*© Choong Ming Hang.*
