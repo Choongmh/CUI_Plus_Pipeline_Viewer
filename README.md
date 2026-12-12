@@ -19,12 +19,11 @@
 4. [Objectives](#4-objectives)
 5. [How it solves the problem](#5-how-it-solves-the-problem)
 6. [How it works – end-to-end pipeline](#7-how-it-works--end-to-end-pipeline)
-8. [Data model](#8-data-model-excel-workbook)
-9. [Repository structure](#9-repository-structure)
-10. [Getting started](#10-getting-started)
-11. [Limitations](#12-limitations)
-12. [Future work](#13-future-work)
-13. [Acknowledgement](#14-acknowledgement)
+7. [Data model](#8-data-model-excel-workbook)
+8. [Repository structure](#9-repository-structure)
+9. [Limitations](#12-limitations)
+10. [Future work](#13-future-work)
+11. [Acknowledgement](#14-acknowledgement)
 
 ---
 
@@ -68,13 +67,9 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 
 ## 4. Objectives
 
-1. **Consolidate** inspection report content into a single, structured Excel workbook.
-2. **Visualise** each pipe as a route with every inspected location placed in flow order.
-3. **Highlight severity** clearly using the report's own Finding Category (NFFS / PT / N/A).
-4. **Preserve traceability** – every value shown can be traced back to a specific report section.
-5. **Link related pipes** so lines sharing a header or connection can be explored together.
-6. **Keep it simple to maintain** – update Excel, run one script, refresh the page.
-
+1. **Visualise** each pipe as a route with every inspected location placed in flow order.
+2. **Highlight severity** clearly using the report's own Finding Category (NFFS / PT / N/A).
+3. **Preserve traceability** – every value shown can be traced back to a specific report section.
 ---
 
 ## 5. How it solves the problem
@@ -85,8 +80,6 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
 | Mentioned vs measured unclear | Must read drawing, photo boxes and tables separately | ◆ marks locations with thickness readings; table lists every reading |
 | Hard to see the whole pipe | One report at a time | Full route from start to end, including branches and multi-sheet drawings |
 | Related lines hard to compare | No link between reports | Connection bar links upstream / downstream / sister lines with one click |
-| Evidence not reusable | Locked in PDFs | Clean Excel + generated JSON, ready for analysis and future models |
-| Trust in data | Manual copying, unclear sources | Strict rule: only what the report states; unclear items logged as questions |
 
 ---
 
@@ -100,8 +93,8 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
             │ 1. Extract (only what the report states)
             ▼
  ┌───────────────────────┐
- │ data/                 │  CUI_Pipe_Flow_Data.xlsx  (single source of truth)
- │ photo/  isometric/    │  images named by Pipe ID / Box ID
+ │ data/                 │  CUI_Pipe_Flow_Data.xlsx 
+ │ photo/  isometric/    │
  └──────────┬────────────┘
             │ 2. Build:  python build/build_viewer.py
             │    • reads all sheets
@@ -109,12 +102,12 @@ It gives engineers, reviewers and managers **one consistent view** instead of fl
             │    • stops and lists errors if anything is missing
             ▼
  ┌───────────────────────┐
- │ viewer/data.js        │  window.CUI_DATA = { pipes: [...], network: [...] }
+ │ viewer/data.js        │  
  └──────────┬────────────┘
             │ 3. Render (in the browser)
             ▼
  ┌───────────────────────┐
- │ viewer/index.html     │  HTML + CSS + vanilla JavaScript + SVG
+ │ viewer/index.html     │  
  └──────────┬────────────┘
             │ 4. Publish:  git push → GitHub Actions → GitHub Pages
             ▼
@@ -159,49 +152,24 @@ CUI_Plus_Pipeline_Viewer/
 
 ---
 
-## 9. Getting started
-
-**View online:** open the [live demo](https://choongmh.github.io/CUI_Plus_Pipeline_Viewer/).
-
-**Run locally**
-```bash
-git clone https://github.com/Choongmh/CUI_Plus_Pipeline_Viewer.git
-cd CUI_Plus_Pipeline_Viewer
-# open viewer/index.html in your browser
-```
-
-**Update the data**
-```bash
-pip install openpyxl
-# 1. edit data/CUI_Pipe_Flow_Data.xlsx (close Excel before building)
-# 2. add photos to photo/<PipeID>/ and drawings to isometric/
-cd build
-python build_viewer.py        # → "OK - n pipe(s) ..." or a list of errors to fix
-# 3. refresh viewer/index.html, then commit and push to update the website
-```
-
----
-
-## 10. Limitations
+## 9. Limitations
 
 - Pipe routes are **schematic traces** of the isometric drawings – correct in order and shape, not to scale.
-- Flow direction and start points are shown only where the report states them.
 - Data entry from reports is currently manual.
 - As a static site, it has no user login or in-browser editing.
 
 ---
 
-## 11. Future work
+## 10. Future work
 
 - **3D visualisation** – view pipe routes and findings in an interactive 3D model.
 - **AI integration** – assist extraction from inspection reports and support CUI risk insights.
 - **Search and filters** – find locations across all pipes; filter by Finding Category or measurement type.
 - **Network overview** – one map linking all related pipes and headers.
-- **Platform integration** – connect to a central data platform instead of a standalone workbook.
 
 ---
 
-## 12. Acknowledgement
+## 11. Acknowledgement
 
 This project was developed as part of an industrial project during my internship.
 Special thanks to **Tang Horng Eng – Ir. CEng** for her guidance and technical direction throughout the project.
